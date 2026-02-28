@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="زيت زيتون بكر ممتاز من العطاوية" />
+  <meta name="theme-color" content="#0b6623" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="العطاوية" />
+  <title>زيت زيتون العطاوية البكر - طبيعي 100%</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.PNG" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="container flex-between">
+      <div class="logo-wrapper">
+        <div class="logo">
+          <img src="logo.PNG" alt="العطاوية" class="logo-image" loading="lazy" />
+          <span class="logo-text">زيت زيتون العطاوية</span>
+        </div>
+        <span id="cart-badge" class="cart-badge hidden">0</span>
+      </div>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">عن الزيت</a>
+        <a href="#process">كيف نصنع الزيت</a>
+        <a href="#reviews">آراء العملاء</a>
+        <a href="#contact">طلب الآن</a>
+      </nav>
+
+      <!-- Auth -->
+      <div class="auth-nav" id="auth-nav">
+        <div id="auth-guest" class="auth-guest">
+          <button class="btn-auth btn-login" onclick="openModal('modal-login')">دخول</button>
+          <button class="btn-auth btn-register" onclick="openModal('modal-register')" id="register-btn">
+            حساب جديد
+            <span class="register-tooltip hidden" id="register-tooltip">
+              👆 سجّل لتتبع طلباتك
+            </span>
+          </button>
+        </div>
+        <div id="auth-user" class="auth-user hidden">
+          <button class="btn-auth btn-orders" onclick="openModal('modal-history')">📦 طلباتي</button>
+          <div class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">
+            <span id="user-initials">م</span>
+          </div>
+          <div class="user-menu hidden" id="user-menu">
+            <div class="user-menu-name" id="user-menu-name"></div>
+            <hr />
+            <button onclick="openModal('modal-history');closeUserMenu()">📦 طلباتي</button>
+            <button onclick="logout()">🚪 تسجيل الخروج</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="burger" id="burger-btn" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Install Banner -->
+  <div id="install-banner" class="install-banner hidden">
+    <div class="install-content">
+      <img src="logo.PNG" alt="logo" />
+      <div>
+        <strong>ثبّت التطبيق</strong>
+        <small>وصول سريع بدون متصفح</small>
+      </div>
+    </div>
+    <div class="install-actions">
+      <button id="install-btn" class="btn btn-primary">تثبيت</button>
+      <button onclick="hideBanner()" class="btn-close-banner">✕</button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg-decor"></div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="hero-label">🫒 من بساتين العطاوية</span>
+        <h1>زيت زيتون<br><span class="highlight">100% طبيعي</span></h1>
+        <p>عصرة أولى على البارد مباشرة من بساتين العطاوية، بطعم أصيل وجودة عالية للاستخدام المنزلي والتجاري.</p>
+        <ul class="hero-benefits">
+          <li>✓ جودة بكر ممتازة</li>
+          <li>✓ معصرة تقليدية وحديثة</li>
+          <li>✓ توصيل مجاني من 5 لتر</li>
+        </ul>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">استكشف الأحجام والأسعار</a>
+          <a href="#contact" class="btn btn-outline">اطلب عبر واتساب</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-img-wrapper">
+          <img src="IMG-20260210-WA0017.jpg" alt="عبوات زيت زيتون العطاوية" loading="lazy" />
+          <div class="hero-badge-float">
+            <span>بكر ممتاز</span>
+            <small>Extra Virgin</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-item"><strong>100%</strong><span>طبيعي</span></div>
+      <div class="stat-item"><strong>+10 سنوات</strong><span>خبرة</span></div>
+      <div class="stat-item"><strong>توصيل</strong><span>داخل المغرب</span></div>
+      <div class="stat-item"><strong>بكر ممتاز</strong><span>Extra Virgin</span></div>
+    </div>
+  </div>
+
+  <!-- Product Slider -->
+  <section class="product-slider-section">
+    <div class="product-slider-container">
+      <div class="product-slider" id="product-slider">
+        <!-- Slide 1 - 5L -->
+        <div class="slider-item active" data-product="5L" data-price="225" data-liters="5" data-image="5L.jpg">
+          <div class="slider-image">
+            <img src="5L.jpg" alt="زيت زيتون 5 لتر" loading="lazy" />
+          </div>
+          <div class="slider-caption">
+            <h3>عبوة 5 لتر</h3>
+            <p class="slider-price">225 درهم</p>
+            <span class="slider-badge">🚚 توصيل مجاني</span>
+          </div>
+        </div>
+
+        <!-- Slide 2 - 2L -->
+        <div class="slider-item" data-product="2L" data-price="90" data-liters="2" data-image="2L.jpg">
+          <div class="slider-image">
+            <img src="2L.jpg" alt="زيت زيتون 2 لتر" loading="lazy" />
+          </div>
+          <div class="slider-caption">
+            <h3>عبوة 2 لتر</h3>
+            <p class="slider-price">90 درهم</p>
+            <span class="slider-badge">👨‍👩‍👧 مثالي للعائلة</span>
+          </div>
+        </div>
+
+        <!-- Slide 3 - 1L -->
+        <div class="slider-item" data-product="1L" data-price="45" data-liters="1" data-image="1L.jpg">
+          <div class="slider-image">
+            <img src="1L.jpg" alt="زيت زيتون 1 لتر" loading="lazy" />
+          </div>
+          <div class="slider-caption">
+            <h3>عبوة 1 لتر</h3>
+            <p class="slider-price">45 درهم</p>
+            <span class="slider-badge">✨ حجم مثالي</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="slider-nav slider-prev" onclick="changeSlide(-1)" aria-label="Previous">‹</button>
+      <button class="slider-nav slider-next" onclick="changeSlide(1)" aria-label="Next">›</button>
+
+      <!-- Dots Navigation -->
+      <div class="slider-dots" id="slider-dots"></div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <div class="product-modal hidden" id="product-modal" onclick="closeProductModal(event)">
+    <div class="product-modal-content">
+      <button class="modal-close-btn" onclick="closeProductModal(event)">✕</button>
+      
+      <div class="product-modal-grid">
+        <div class="product-modal-image">
+          <img id="modal-product-image" src="" alt="" />
+        </div>
+        
+        <div class="product-modal-info">
+          <h2 id="modal-product-title"></h2>
+          <div class="modal-price-section">
+            <span class="modal-price" id="modal-product-price"></span>
+          </div>
+          
+          <div class="modal-features">
+            <div class="modal-feature">
+              <span class="feature-icon">✓</span>
+              <span>زيت زيتون بكر ممتاز</span>
+            </div>
+            <div class="modal-feature">
+              <span class="feature-icon">✓</span>
+              <span>100% طبيعي بدون إضافات</span>
+            </div>
+            <div class="modal-feature">
+              <span class="feature-icon">✓</span>
+              <span>معصور على البارد</span>
+            </div>
+            <div class="modal-feature" id="modal-delivery-feature">
+              <span class="feature-icon">✓</span>
+              <span id="modal-delivery-text">توصيل مجاني</span>
+            </div>
+          </div>
+          
+          <div class="modal-description" id="modal-product-description"></div>
+          
+          <div class="modal-actions">
+            <button class="btn btn-primary btn-large" id="modal-add-to-cart">
+              🛒 أضف إلى الطلب
+            </button>
+            <button class="btn btn-secondary btn-large" onclick="closeProductModal(event)">
+              إغلاق
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section id="products" class="section products">
+    <div class="container">
+      <span class="section-tag">منتجاتنا</span>
+      <h2 class="section-title">أحجام المنتجات المتوفرة</h2>
+      <p class="section-subtitle">اختر الحجم المناسب لأسرتك أو مطعمك – نفس الجودة في كل العبوات</p>
+      <div class="products-grid">
+        <div class="product-card featured" data-size="5L" data-price="225" data-liters="5">
+          <div class="product-badge">الأكثر مبيعاً</div>
+          <div class="product-img-wrap">
+            <img src="5L.jpg" alt="زيت زيتون 5 لتر" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <h3>5 لتر</h3>
+            <p class="product-desc">عبوة اقتصادية كبيرة مناسبة للعائلات والمطاعم</p>
+            <div class="product-meta">
+              <span class="price">225 <small>درهم</small></span>
+              <span class="free-delivery">🚚 مجاني</span>
+            </div>
+            <button class="btn btn-secondary order-btn">🛒 أضف إلى الطلب</button>
+          </div>
+        </div>
+        <div class="product-card" data-size="2L" data-price="90" data-liters="2">
+          <div class="product-img-wrap">
+            <img src="2L.jpg" alt="زيت زيتون 2 لتر" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <h3>2 لتر</h3>
+            <p class="product-desc">مناسب للأسر الصغيرة أو كهدية</p>
+            <div class="product-meta">
+              <span class="price">90 <small>درهم</small></span>
+            </div>
+            <button class="btn btn-secondary order-btn">🛒 أضف إلى الطلب</button>
+          </div>
+        </div>
+        <div class="product-card" data-size="1L" data-price="45" data-liters="1">
+          <div class="product-img-wrap">
+            <img src="1L.jpg" alt="زيت زيتون 1 لتر" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <h3>1 لتر</h3>
+            <p class="product-desc">عبوة عملية للتجربة أو الاستخدام اليومي</p>
+            <div class="product-meta">
+              <span class="price">45 <small>درهم</small></span>
+            </div>
+            <button class="btn btn-secondary order-btn">🛒 أضف إلى الطلب</button>
+          </div>
+        </div>
+      </div>
+      <!-- Cart -->
+      <div class="cart-summary" id="cart-summary">
+        <div class="cart-header"><h3>🛒 ملخص الطلب</h3></div>
+        <ul id="cart-items"></ul>
+        <div class="cart-totals">
+          <div class="total-row"><span>المجموع</span><span><span id="cart-total">0</span> درهم</span></div>
+          <div class="total-row"><span>التوصيل</span><span id="delivery-cost">0 درهم</span></div>
+          <div class="total-row grand"><span>المجموع الكلي</span><span><span id="grand-total">0</span> درهم</span></div>
+        </div>
+        <div class="cart-actions">
+          <button id="clear-cart-btn" class="btn btn-danger">🗑 تفريغ</button>
+          <!-- Pour les clients NON connectés -->
+          <button class="btn btn-primary full-width" id="whatsapp-btn-guest">📲 إرسال عبر واتساب</button>
+          <!-- Pour les clients connectés -->
+          <button class="btn btn-primary full-width hidden" id="validate-order-btn">✓ تأكيد الطلب</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-tag">لماذا نحن؟</span>
+        <h2 class="section-title text-right">لماذا تختار زيت العطاوية؟</h2>
+        <p>يُنتج زيتنا من أجود أنواع الزيتون المغربي في منطقة العطاوية، بعصرة باردة أولى تحافظ على الطعم الطبيعي والقيمة الغذائية.</p>
+        <ul class="about-list">
+          <li><span class="check">✓</span> 100% طبيعي بدون مواد حافظة</li>
+          <li><span class="check">✓</span> غني بمضادات الأكسدة والدهون الصحية</li>
+          <li><span class="check">✓</span> ممتاز للطبخ والسلطات والتجميل</li>
+          <li><span class="check">✓</span> تعبئة آمنة تحافظ على الجودة</li>
+        </ul>
+      </div>
+      <div class="about-highlight">
+        <h3>معلومات المنتج</h3>
+        <div class="info-grid">
+          <div class="info-item"><span class="info-label">بلد المنشأ</span><span>المغرب – العطاوية</span></div>
+          <div class="info-item"><span class="info-label">النوع</span><span>بكر ممتاز</span></div>
+          <div class="info-item"><span class="info-label">طريقة العصر</span><span>عصرة أولى باردة</span></div>
+          <div class="info-item"><span class="info-label">الاستخدام</span><span>منزلي ومهني</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="section process">
+    <div class="container">
+      <span class="section-tag">طريقة الإنتاج</span>
+      <h2 class="section-title">كيف نصنع زيت العطاوية؟</h2>
+      <p class="section-subtitle">مزيج من التقاليد المغربية الأصيلة والتكنولوجيا الحديثة</p>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-number">01</div>
+          <h3>الطحن التقليدي بالحجر</h3>
+          <p>استخدام الحجر الطبيعي لسحق الزيتون بلطف دون تسخين.</p>
+          <img src="IMG-20260214-WA0008.jpg" alt="معصرة تقليدية" loading="lazy" class="process-img" />
+        </div>
+        <div class="process-step">
+          <div class="step-number">02</div>
+          <h3>الغسل والتنظيف</h3>
+          <p>غسل الزيتون بالماء النقي لإزالة الأوراق والشوائب.</p>
+          <img src="IMG-20260214-WA0043.jpg" alt="آلة غسل الزيتون" loading="lazy" class="process-img" />
+        </div>
+        <div class="process-step modern">
+          <div class="step-number">03</div>
+          <h3>الطريقة الحديثة</h3>
+          <p>طحن ميكانيكي وفصل بالطرد المركزي على البارد.</p>
+          <video controls class="process-img" preload="metadata">
+            <source src="VID-20260214-WA0044.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="process-step traditional">
+          <div class="step-number">04</div>
+          <h3>العصر التقليدي المغربي</h3>
+          <p>عصر بطيء يحافظ على النكهة الأصيلة.</p>
+          <video controls class="process-img" preload="metadata">
+            <source src="VID-20260214-WA0044.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews / Testimonials -->
+  <section id="reviews" class="section reviews">
+    <div class="container">
+      <span class="section-tag">آراء العملاء</span>
+      <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+      <p class="section-subtitle">تجارب حقيقية من عملاء زيت زيتون العطاوية</p>
+
+      <!-- Add Review Form (visible only for logged users) -->
+      <div class="review-form-wrap" id="review-form-wrap">
+        <h3>شارك تجربتك معنا</h3>
+        <form id="review-form" class="review-form">
+          <div class="star-rating-input">
+            <label>التقييم:</label>
+            <div class="stars-input" id="stars-input">
+              <span class="star" data-value="1">★</span>
+              <span class="star" data-value="2">★</span>
+              <span class="star" data-value="3">★</span>
+              <span class="star" data-value="4">★</span>
+              <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" id="rating-value" value="5" required />
+          </div>
+          <div class="form-group">
+            <label for="review-text">تعليقك</label>
+            <textarea id="review-text" rows="4" placeholder="شاركنا رأيك في منتجنا..." required></textarea>
+          </div>
+
+          <!-- Audio Recording Section -->
+          <div class="audio-recording-section">
+            <label>رسالة صوتية (اختياري)</label>
+            <div class="audio-controls">
+              <button type="button" class="btn-audio" id="start-recording">
+                <span id="record-icon">🎤</span>
+                <span id="record-text">ابدأ التسجيل</span>
+              </button>
+              <span class="recording-timer hidden" id="recording-timer">00:00</span>
+            </div>
+            
+            <!-- Audio Preview -->
+            <div class="audio-preview hidden" id="audio-preview">
+              <audio controls id="audio-player"></audio>
+              <button type="button" class="btn-remove-audio" id="remove-audio">🗑️ حذف</button>
+            </div>
+            
+            <p class="audio-hint">💡 يمكنك إضافة رسالة صوتية لتعليقك (حد أقصى 60 ثانية)</p>
+          </div>
+
+          <div id="review-error" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary">✍️ نشر التعليق</button>
+        </form>
+      </div>
+
+      <!-- Login prompt for guests -->
+      <div class="review-login-prompt hidden" id="review-login-prompt">
+        <p>🔒 يجب تسجيل الدخول لترك تعليق</p>
+        <button class="btn btn-primary" onclick="openModal('modal-login')">تسجيل الدخول</button>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="reviews-grid" id="reviews-list">
+        <div class="reviews-loading">⏳ جاري تحميل التعليقات...</div>
+      </div>
+
+      <!-- Show More Button -->
+      <div class="reviews-show-more hidden" id="reviews-show-more">
+        <button class="btn btn-outline" id="toggle-reviews-btn" onclick="toggleReviews()">
+          <span id="toggle-text">⬇ عرض المزيد</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact">
+    <div class="container contact-grid">
+      <div class="contact-form-wrap">
+        <span class="section-tag">اطلب الآن</span>
+        <h2 class="section-title text-right">أرسل طلبك</h2>
+        <p>املأ النموذج لإرسال طلبك. سيتم حفظ طلبك وإرسال رسالة واتساب تلقائياً.</p>
+        <form id="order-form" class="order-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">الاسم الكامل</label>
+              <input type="text" id="name" placeholder="محمد أمين" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">رقم الهاتف</label>
+              <input type="tel" id="phone" placeholder="0657573768" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="city">المدينة</label>
+            <select id="city" required>
+              <option value="">اختر مدينتك...</option>
+              <option value="أكادير">أكادير</option>
+              <option value="الدار البيضاء">الدار البيضاء</option>
+              <option value="الرباط">الرباط</option>
+              <option value="فاس">فاس</option>
+              <option value="مراكش">مراكش</option>
+              <option value="طنجة">طنجة</option>
+              <option value="مكناس">مكناس</option>
+              <option value="وجدة">وجدة</option>
+              <option value="القنيطرة">القنيطرة</option>
+              <option value="تطوان">تطوان</option>
+              <option value="الصويرة">الصويرة</option>
+              <option value="آسفي">آسفي</option>
+              <option value="بني ملال">بني ملال</option>
+              <option value="خريبكة">خريبكة</option>
+              <option value="الجديدة">الجديدة</option>
+              <option value="تازة">تازة</option>
+              <option value="سطات">سطات</option>
+              <option value="الناظور">الناظور</option>
+              <option value="الحسيمة">الحسيمة</option>
+              <option value="برشيد">برشيد</option>
+              <option value="خنيفرة">خنيفرة</option>
+              <option value="العرائش">العرائش</option>
+              <option value="ورزازات">ورزازات</option>
+              <option value="إنزكان">إنزكان</option>
+              <option value="أزرو">أزرو</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="notes">ملاحظات (اختياري)</label>
+            <textarea id="notes" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">📲 إرسال عبر واتساب وحفظ الطلب</button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <h4>واتساب / هاتف</h4>
+          <a href="tel:+212657573768" class="contact-link">0657573768</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🚚</div>
+          <h4>التوصيل</h4>
+          <p>مجاني ابتداءً من 5 لتر</p>
+          <p>25 درهم للطلبات الأقل</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🌍</div>
+          <h4>التغطية</h4>
+          <p>معظم مدن المغرب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img src="logo.PNG" alt="logo" class="footer-logo-img" />
+          <span>زيت زيتون العطاوية</span>
+        </div>
+        <p class="footer-copy">جميع الحقوق محفوظة © <span id="year"></span></p>
+        <a href="admin.html" class="admin-link">⚙ لوحة الإدارة</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="notification" class="notification hidden"></div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="العودة للأعلى">↑</button>
+
+  <!-- ════ MODALS ════ -->
+
+  <!-- Login -->
+  <div id="modal-login" class="modal-overlay" onclick="closeModalOverlay(event,'modal-login')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+      <div class="modal-header">
+        <img src="logo.PNG" alt="logo" />
+        <h2>تسجيل الدخول</h2>
+      </div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>البريد الإلكتروني أو الهاتف</label>
+          <input type="text" id="login-email" placeholder="example@mail.com" required />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">دخول</button>
+      </form>
+      <p class="modal-switch">ليس لديك حساب؟ <a onclick="switchModal('modal-login','modal-register')">إنشاء حساب</a></p>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div id="modal-register" class="modal-overlay" onclick="closeModalOverlay(event,'modal-register')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-register')">✕</button>
+      <div class="modal-header">
+        <img src="logo.PNG" alt="logo" />
+        <h2>إنشاء حساب جديد</h2>
+      </div>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="reg-name" placeholder="محمد أمين" required />
+          </div>
+          <div class="form-group">
+            <label>الهاتف</label>
+            <input type="tel" id="reg-phone" placeholder="0657573768" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="reg-email" placeholder="example@mail.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="reg-password" placeholder="••••••••" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" id="reg-password2" placeholder="••••••••" required />
+          </div>
+        </div>
+        <div id="register-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">إنشاء الحساب</button>
+      </form>
+      <p class="modal-switch">لديك حساب؟ <a onclick="switchModal('modal-register','modal-login')">تسجيل الدخول</a></p>
+    </div>
+  </div>
+
+  <!-- Order History -->
+  <div id="modal-history" class="modal-overlay" onclick="closeModalOverlay(event,'modal-history')">
+    <div class="modal modal-wide">
+      <button class="modal-close" onclick="closeModal('modal-history')">✕</button>
+      <h2 class="modal-title">📦 سجل طلباتي</h2>
+      <div id="history-content" class="history-content"></div>
+    </div>
+  </div>
+
+  <!-- Tracking -->
+  <div id="modal-tracking" class="modal-overlay" onclick="closeModalOverlay(event,'modal-tracking')">
+    <div class="modal modal-wide">
+      <button class="modal-close" onclick="closeModal('modal-tracking')">✕</button>
+      <h2 class="modal-title">🚚 تتبع الطلب</h2>
+      <div id="tracking-content"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

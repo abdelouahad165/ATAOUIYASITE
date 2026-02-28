@@ -1,0 +1,17 @@
+{
+  "name": "زيت زيتون العطاوية",
+  "short_name": "العطاوية",
+  "description": "زيت زيتون بكر ممتاز - عصرة أولى على البارد",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#084d1a",
+  "theme_color": "#0b6623",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "logo-dore-brillant-attouia.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "logo-dore-brillant-attouia.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["food", "shopping"]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة – العطاوية</title>
+  <meta name="theme-color" content="#084d1a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Login Screen -->
+  <div id="admin-login" class="admin-login-screen">
+    <div class="admin-login-box">
+      <img src="logo-dore-brillant-attouia.png" alt="logo" class="admin-login-logo" />
+      <h1>لوحة الإدارة</h1>
+      <p>زيت زيتون العطاوية</p>
+      <form onsubmit="adminLogin(event)">
+        <div class="adm-form-group">
+          <label>كلمة مرور الإدارة</label>
+          <input type="password" id="admin-pwd" placeholder="••••••••" required />
+        </div>
+        <div id="admin-login-error" class="adm-error hidden"></div>
+        <button type="submit" class="adm-btn adm-btn-primary full">دخول</button>
+      </form>
+      <a href="index.html" class="back-link">← العودة للموقع</a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="admin-dashboard" class="hidden">
+
+    <!-- Admin Header -->
+    <header class="adm-header">
+      <div class="adm-header-inner">
+        <div class="adm-logo">
+          <img src="logo-dore-brillant-attouia.png" alt="logo" />
+          <div>
+            <strong>لوحة الإدارة</strong>
+            <small>زيت زيتون العطاوية</small>
+          </div>
+        </div>
+        <div class="adm-header-actions">
+          <a href="index.html" class="adm-btn adm-btn-outline">🌐 الموقع</a>
+          <button onclick="adminLogout()" class="adm-btn adm-btn-danger">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="adm-stats">
+      <div class="adm-stat-card">
+        <span class="adm-stat-icon">📦</span>
+        <div>
+          <strong id="stat-total">0</strong>
+          <small>إجمالي الطلبات</small>
+        </div>
+      </div>
+      <div class="adm-stat-card">
+        <span class="adm-stat-icon">⏳</span>
+        <div>
+          <strong id="stat-pending">0</strong>
+          <small>في الانتظار</small>
+        </div>
+      </div>
+      <div class="adm-stat-card">
+        <span class="adm-stat-icon">🚚</span>
+        <div>
+          <strong id="stat-shipped">0</strong>
+          <small>قيد التوصيل</small>
+        </div>
+      </div>
+      <div class="adm-stat-card">
+        <span class="adm-stat-icon">💰</span>
+        <div>
+          <strong id="stat-revenue">0 DHS</strong>
+          <small>إجمالي الإيرادات</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="adm-toolbar">
+      <div class="adm-search">
+        <input type="text" id="search-input" placeholder="بحث عن اسم أو هاتف أو مدينة..." oninput="filterOrders()" />
+      </div>
+      <div class="adm-filters">
+        <button class="adm-filter-btn active" data-status="all" onclick="setFilter(this,'all')">الكل</button>
+        <button class="adm-filter-btn" data-status="pending"   onclick="setFilter(this,'pending')">⏳ انتظار</button>
+        <button class="adm-filter-btn" data-status="confirmed" onclick="setFilter(this,'confirmed')">✅ مؤكد</button>
+        <button class="adm-filter-btn" data-status="preparing" onclick="setFilter(this,'preparing')">📦 تحضير</button>
+        <button class="adm-filter-btn" data-status="shipped"   onclick="setFilter(this,'shipped')">🚚 شحن</button>
+        <button class="adm-filter-btn" data-status="delivered" onclick="setFilter(this,'delivered')">🎉 تم</button>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="adm-orders-wrap">
+      <div id="orders-list" class="orders-list"></div>
+    </div>
+
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div id="order-modal" class="adm-modal-overlay hidden" onclick="closeOrderModal(event)">
+    <div class="adm-modal">
+      <button class="adm-modal-close" onclick="document.getElementById('order-modal').classList.add('hidden')">✕</button>
+      <h2 class="adm-modal-title">تفاصيل الطلب</h2>
+      <div id="order-detail"></div>
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

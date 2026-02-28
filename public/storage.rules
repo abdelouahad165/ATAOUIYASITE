@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Firebase Storage Rules
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Reviews audio files
+    match /reviews-audio/{audioFile} {
+      // Allow authenticated users to upload
+      allow write: if request.auth != null &&
+                   request.resource.size < 5 * 1024 * 1024 && // Max 5MB
+                   request.resource.contentType.matches('audio/.*'); // Audio files only
+      
+      // Allow public read
+      allow read: if true;
+    }
+  }
+}
